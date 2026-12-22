@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import { signMaker } from '../lib/signmaker';
 
   let { data } = $props();
   let ready = $state(false);
@@ -61,7 +62,8 @@
       {#if ready}
         <button onclick={copy} aria-disabled={pending}>Copy {encoding}</button>
       {/if}
-      <a class="inspect" href="https://steveslevinski.me/analyzer/#fsw/{data.sign}">Inspect this sign <span aria-hidden="true">↗</span></a>
+      <a class="inspect" href="https://steveslevinski.me/analyzer/#{encoding.toLowerCase()}/{encodeURIComponent(spelling)}">Inspect this sign <span aria-hidden="true">↗</span></a>
+      <a class="inspect" href="{signMaker.editor}index.html#?fsw={data.sign}">Edit this sign <span aria-hidden="true">↗</span></a>
     </div>
     <div role="status">{status}</div>
   </div>

@@ -31,6 +31,7 @@ test('navigate the guide and look up characters and references', async ({ page }
   }
   const series = 'https://steveslevinski.me/publications/formal-signwriting/';
   const references = {
+    'Technical Reference': series,
     'Formal SignWriting': series + 'formal-signwriting/',
     'signbox': series + 'the-shape-of-a-sign/',
     'S10019 in the Alphabet Viewer': 'https://steveslevinski.me/alphabet/#key/hands/S100/S10019',

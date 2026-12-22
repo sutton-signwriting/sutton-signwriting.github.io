@@ -1,5 +1,7 @@
 # Formal SignWriting
 
+The [Technical Reference](https://steveslevinski.me/publications/formal-signwriting/) covers the formal grammar, character assignments, and mathematical definitions.
+
 <nav aria-label="Contents">
   <a href="#sign">How to read SIGN</a>
   <a href="#symbols">Symbol keys and coordinates</a>
