@@ -1,4 +1,6 @@
-import { ttf, components, type Package } from './catalog';
+import pythonFont from './font-py.md?raw';
+import pythonCore from './core-py.md?raw';
+import { pythonDistribution, ttf, components, type Package } from './catalog';
 import database from './font-db.md?raw';
 import graphics from './font-ttf.md?raw';
 import elements from './sgnw-components.md?raw';
@@ -27,8 +29,34 @@ console.log(JSON.stringify({ symbols, swu, recovered }, null, 2));`,
   };
 }
 
-type PackageExample = { advice: string; version: string; example: string };
+type PackageExample = { python?: string; advice: string; version: string; example: string };
 const examples: Partial<Record<Package, PackageExample>> = {
+  'core-py': {
+    python: pythonDistribution('core-py'),
+    advice: marked.parse(pythonCore, { async: false }),
+    version: '1.1.3',
+    example: `import json
+from sutton_signwriting_core import fsw_parse_sign, fsw_to_swu, swu_to_fsw
+
+sign = "${sign}"
+print(json.dumps(fsw_parse_sign(sign)))
+swu = fsw_to_swu(sign)
+print(swu)
+recovered = swu_to_fsw(swu)
+print(recovered)
+assert recovered == sign`
+  },
+  'font-py': {
+    python: pythonDistribution('font-py'),
+    advice: marked.parse(pythonFont, { async: false }),
+    version: '1.0.1',
+    example: `from pathlib import Path
+from sutton_signwriting_font import fsw_sign_svg
+
+sign = "${sign}"
+svg = fsw_sign_svg(sign)
+Path("sign.svg").write_text(svg, encoding="utf-8")`
+  },
   'font-ttf': {
     advice: marked.parse(graphics, { async: false }),
     version: '1.6.0',

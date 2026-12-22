@@ -15,3 +15,11 @@ npm test
 On Linux with user namespaces, use `unshare -Urn npm run build` for the build step to verify it with networking disabled. Playwright starts its own preview of the built pages with JavaScript disabled for baseline reading and enabled for interactive checks. Use `npm run preview` for manual review.
 
 The browser package tests run the displayed HTML against installed releases. After changing those examples or versions, also run `LIVE_CDN=1 npm test -- browser-packages` to check the actual module and font downloads.
+
+The Python tests check the displayed commands and clipboard on every run. To execute the examples after changing them or their releases, install Cairo (on Debian or Ubuntu, `libcairo2`) and use Python 3.11 or newer in the 3.x series. Pass the absolute path to the virtual environment's interpreter so the rendering test can run in a temporary directory.
+
+```sh
+python3 -m venv .scratch/python
+.scratch/python/bin/python -m pip install sutton-signwriting-core==1.1.3 sutton-signwriting-font==1.0.1 typing-extensions
+PYTHON_EXAMPLES="$PWD/.scratch/python/bin/python" npm test -- python
+```

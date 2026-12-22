@@ -49,9 +49,11 @@
           <p>Tested with @sutton-signwriting/core 2.0.1.</p>
         {:else if demo}
           {@html demo.advice}
-          <Sample label="{name} command" text="npm install @sutton-signwriting/{name}" />
+          <Sample label="{name} command" text={demo.python
+            ? `python -m pip install ${demo.python} typing-extensions`
+            : `npm install @sutton-signwriting/${name}`} />
           <Sample label="{name} example" text={demo.example} />
-          <p>Tested with @sutton-signwriting/{name} {demo.version}.</p>
+          <p>Tested with {demo.python ?? '@sutton-signwriting/' + name} {demo.version}.</p>
         {/if}
         <div class="links">
           <a href="https://www.sutton-signwriting.io/{id}/">{name} documentation</a>

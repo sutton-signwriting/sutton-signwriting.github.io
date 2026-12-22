@@ -27,7 +27,20 @@ function npmResources(name: Package, distribution: string, label = 'Browser modu
   ];
 }
 
+export function pythonDistribution(name: 'core-py' | 'font-py') {
+  return 'sutton-signwriting-' + name.slice(0, -3);
+}
+
+function pythonResources(name: 'core-py' | 'font-py') {
+  return [
+    { label: 'GitHub repository', href: 'https://github.com/sutton-signwriting/' + name },
+    { label: 'PyPI', href: 'https://pypi.org/project/' + pythonDistribution(name) + '/' }
+  ];
+}
+
 export const resources: Partial<Record<Package, ReturnType<typeof npmResources>>> = {
+  'core-py': pythonResources('core-py'),
+  'font-py': pythonResources('font-py'),
   core: npmResources('core', cdn + 'core@2.0.1/core.mjs'),
   'font-ttf': npmResources('font-ttf', ttf + 'index.mjs'),
   'font-db': npmResources('font-db',

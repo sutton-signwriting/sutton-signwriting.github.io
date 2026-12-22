@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { expect, test } from '@playwright/test';
-import { fsw } from './sign';
+import { expectSignSvg } from './sign-svg';
 
 test.use({ javaScriptEnabled: true });
 
@@ -32,12 +32,7 @@ test('copy the Node.js rendering example and generate ASL SIGN', async ({ page, 
     writeFileSync(cwd + '/sign.mjs', example);
     execFileSync(process.execPath, ['sign.mjs'], { cwd, timeout: 10000 });
     await page.setContent(readFileSync(cwd + '/sign.svg', 'utf8'));
-    await expect(page.locator('svg text')).toHaveText(fsw);
-    await expect(page.locator('body > svg')).toHaveAttribute('viewBox', '478 466 45 69');
-    await expect(page.locator('svg svg')).toHaveCount(4);
-    for (const [x, y] of [[478, 475], [502, 466], [507, 502], [485, 510]]) {
-      await expect(page.locator(`svg[x="${x}"][y="${y}"] path`).last()).toBeVisible();
-    }
+    await expectSignSvg(page);
   } finally {
     rmSync(cwd, { recursive: true });
   }
