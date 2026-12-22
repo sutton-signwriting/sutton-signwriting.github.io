@@ -5,6 +5,10 @@
   let { children } = $props();
 </script>
 
+<svelte:head>
+  <link rel="canonical" href={`https://www.sutton-signwriting.io${page.url.pathname}`} />
+</svelte:head>
+
 <header>
   <div class="wrap">
     <a class="identity" href="/">
