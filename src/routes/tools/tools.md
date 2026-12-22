@@ -2,7 +2,7 @@
 
 ## Writing and dictionaries
 
-[**SignMaker**]({{editor}}) lets you arrange symbols in a signbox and save the sign as text. Open the editor in your browser or [embed SignMaker](/packages/#{{package}}) in your application.
+[**SignMaker**]({{editor}}) lets you arrange symbols in a signbox and save the sign as text. Open the editor in your browser or [embed SignMaker](/packages/#{{package}}) in your application. Try the [integration demo]({{demo}}) to send a sign to the editor and receive changes.
 
 [**SignPuddle**](https://signbank.org/sp20/) lets you search a dictionary by word or handshape. Choose your language to find a sign or add an entry.
 

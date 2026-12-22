@@ -9,10 +9,11 @@ test('copy the SignMaker integration and save ASL SIGN from the released editor'
   const { version } = createRequire(import.meta.url)('@sutton-signwriting/signmaker/package.json');
   const entry = await openPackageEntry(page, 'signmaker', '@sutton-signwriting/signmaker', version);
   for (const [name, href] of Object.entries({
+    'SignMaker documentation': `https://github.com/sutton-signwriting/signmaker/blob/v${version}/README.md`,
     'Open SignMaker': 'https://www.sutton-signwriting.io/signmaker/',
     'Integration demo': 'https://www.sutton-signwriting.io/signmaker/demo.html',
     'npm registry': 'https://www.npmjs.com/package/@sutton-signwriting/signmaker',
-    'npm tarball': 'https://registry.npmjs.org/@sutton-signwriting/signmaker/-/signmaker-1.2.1.tgz'
+    'npm tarball': `https://registry.npmjs.org/@sutton-signwriting/signmaker/-/signmaker-${version}.tgz`
   })) {
     await expect(entry.getByRole('link', { name })).toHaveAttribute('href', href);
   }

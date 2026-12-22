@@ -7,6 +7,7 @@ test('find writing and inspection tools without scripts', async ({ page }) => {
   await expect(page).toHaveURL('/tools/');
   for (const [name, href] of Object.entries({
     SignMaker: 'https://www.sutton-signwriting.io/signmaker/',
+    'integration demo': 'https://www.sutton-signwriting.io/signmaker/demo.html',
     SignPuddle: 'https://signbank.org/sp20/',
     'Formal SignWriting Analyzer': 'https://steveslevinski.me/analyzer/#fsw/' + fsw,
     'Alphabet Viewer': 'https://steveslevinski.me/alphabet/#key/hands/S100/S10019',
