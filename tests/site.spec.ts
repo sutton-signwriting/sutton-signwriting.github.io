@@ -52,7 +52,7 @@ test('follow SIGN from Home through the guide to core without scripts', async ({
 test('navigate the main pages by keyboard with visible focus', async ({ page }) => {
   await page.goto('/');
   const nav = page.getByRole('navigation', { name: 'Main' });
-  const pages = ['Formal SignWriting', 'Fonts', 'Packages'];
+  const pages = ['Formal SignWriting', 'Fonts', 'Packages', 'Tools'];
   for (const name of [...pages, 'Home']) {
     const current = nav.locator('[aria-current=page]');
     await current.focus();

@@ -1,3 +1,5 @@
+import { signMaker } from '../../lib/signmaker';
+import editor from './signmaker.md?raw';
 import phpCore from './core-php.md?raw';
 import pythonFont from './font-py.md?raw';
 import pythonCore from './core-py.md?raw';
@@ -32,6 +34,25 @@ console.log(JSON.stringify({ symbols, swu, recovered }, null, 2));`,
 
 type PackageExample = { advice: string; version: string; example: string };
 const examples: Partial<Record<Package, PackageExample>> = {
+  SignMaker: {
+    advice: marked.parse(editor, { async: false }),
+    version: signMaker.version,
+    example: `<!doctype html>
+<meta charset="utf-8">
+<title>Edit ASL SIGN</title>
+<iframe id="editor" title="SignMaker" style="width:100%;height:600px;border:0"
+  src="./signmaker/index.html#?fsw=${sign}"></iframe>
+<p>Saved FSW: <output id="saved"></output></p>
+<script>
+  const editor = document.getElementById('editor');
+  window.addEventListener('message', event => {
+    if (event.origin !== location.origin || event.source !== editor.contentWindow) return;
+    if (event.data?.signmaker === 'save') {
+      document.getElementById('saved').textContent = event.data.fsw;
+    }
+  });
+</script>`
+  },
   'core-php': {
     advice: marked.parse(phpCore, { async: false }),
     version: '1.0.1',

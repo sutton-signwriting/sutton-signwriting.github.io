@@ -16,6 +16,7 @@
       <a href="/formal-signwriting/" aria-current={page.url.pathname === '/formal-signwriting/' ? 'page' : undefined}>Formal SignWriting</a>
       <a href="/fonts/" aria-current={page.url.pathname === '/fonts/' ? 'page' : undefined}>Fonts</a>
       <a href="/packages/" aria-current={page.url.pathname === '/packages/' ? 'page' : undefined}>Packages</a>
+      <a href="/tools/" aria-current={page.url.pathname === '/tools/' ? 'page' : undefined}>Tools</a>
       <a href="https://github.com/sutton-signwriting">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
   </div>

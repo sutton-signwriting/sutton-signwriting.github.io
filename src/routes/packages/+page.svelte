@@ -1,6 +1,6 @@
 <script lang="ts">
   import Sample from '../../lib/Sample.svelte';
-  import { groups, tasks, environments, resources, installation } from './catalog';
+  import { groups, tasks, environments, resources, installation, documentation } from './catalog';
 
   let { data } = $props();
 </script>
@@ -55,7 +55,7 @@
           <p>Tested with {distribution} {demo.version}.</p>
         {/if}
         <div class="links">
-          <a href="https://www.sutton-signwriting.io/{id}/">{name} documentation</a>
+          <a href={documentation(name)}>{name} documentation</a>
           {#each resources[name] ?? [] as resource}
             <a href={resource.href}>{resource.label}</a>
           {/each}

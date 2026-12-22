@@ -27,7 +27,9 @@ test('compare packages by task and follow each recommendation without scripts', 
     await page.goto('/packages/#' + id);
     await expect(page.locator(':target').getByRole('heading', { name, exact: true })).toBeInViewport();
     await expect(page.locator(':target').getByRole('link', { name: /documentation/i }))
-      .toHaveAttribute('href', 'https://www.sutton-signwriting.io/' + id + '/');
+      .toHaveAttribute('href', id === 'signmaker'
+        ? 'https://github.com/sutton-signwriting/signmaker/blob/v1.2.1/README.md'
+        : 'https://www.sutton-signwriting.io/' + id + '/');
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth &&
     [...document.querySelectorAll('pre')].every(block => block.scrollWidth <= block.clientWidth))).toBe(true);
