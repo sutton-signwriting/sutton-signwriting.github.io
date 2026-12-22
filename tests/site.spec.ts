@@ -49,14 +49,18 @@ test('follow SIGN from Home through the guide to core without scripts', async ({
   await expect(core).toContainText(fsw);
 });
 
-test('navigate the three pages by keyboard with visible focus', async ({ page }) => {
+test('navigate the main pages by keyboard with visible focus', async ({ page }) => {
   await page.goto('/');
   const nav = page.getByRole('navigation', { name: 'Main' });
-  for (const name of ['Formal SignWriting', 'Packages', 'Home']) {
+  const pages = ['Formal SignWriting', 'Fonts', 'Packages'];
+  for (const name of [...pages, 'Home']) {
     const current = nav.locator('[aria-current=page]');
-    const key = name === 'Home' ? 'Shift+Tab' : 'Tab';
-    await current.press(key);
-    if (name === 'Home') await page.keyboard.press(key);
+    await current.focus();
+    if (name === 'Home') {
+      for (const _ of pages) await page.keyboard.press('Shift+Tab');
+    } else {
+      await page.keyboard.press('Tab');
+    }
     const link = nav.getByRole('link', { name, exact: true });
     await expect(link).toBeInViewport({ ratio: 1 });
     await expect(link).toBeFocused();

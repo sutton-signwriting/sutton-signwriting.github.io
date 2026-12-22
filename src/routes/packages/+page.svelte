@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Sample from './Sample.svelte';
+  import Sample from '../../lib/Sample.svelte';
   import { groups, tasks, environments, resources } from './catalog';
 
   let { data } = $props();
