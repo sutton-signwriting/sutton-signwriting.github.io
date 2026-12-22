@@ -1,0 +1,5 @@
+.scratch/
+work/
+node_modules/
+build/
+.svelte-kit/
