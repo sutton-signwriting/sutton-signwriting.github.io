@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { fsw } from './sign';
 
 test('read SIGN and follow its encoding without JavaScript', async ({ page }) => {
   const fonts: string[] = [];
@@ -20,9 +21,6 @@ test('read SIGN and follow its encoding without JavaScript', async ({ page }) =>
   await expect(page.getByText(prefix + box, { exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Inspect this sign' })).toHaveAttribute('href',
     'https://steveslevinski.me/analyzer/#fsw/' + prefix + box);
-  await expect(page.getByRole('link', { name: 'Write a sign' })).toHaveAttribute('href',
-    'https://www.sutton-signwriting.io/signmaker/');
-  await expect(page.getByRole('link', { name: 'Build with SignWriting' })).toHaveAttribute('href', '/packages/');
   expect(await fits()).toBe(true);
 
   const guide = page.getByRole('link', { name: 'Understand the encoding' });
@@ -37,4 +35,49 @@ test('read SIGN and follow its encoding without JavaScript', async ({ page }) =>
   await expect(sign).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
   expect(fonts.map(url => new URL(url).pathname)).toEqual(['/sign.otf']);
+});
+
+test('follow SIGN from Home through the guide to core without scripts', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('code').selectText();
+  expect(await page.evaluate(() => getSelection()?.toString())).toBe(fsw);
+  await page.getByRole('link', { name: 'Understand the encoding' }).click();
+  await page.getByRole('link', { name: /core example/i }).press('Enter');
+  await expect(page).toHaveURL('/packages/#core');
+  const core = page.locator(':target');
+  await expect(core.getByRole('heading', { name: 'core', exact: true })).toBeInViewport();
+  await expect(core).toContainText(fsw);
+});
+
+test('navigate the three pages by keyboard with visible focus', async ({ page }) => {
+  await page.goto('/');
+  const nav = page.getByRole('navigation', { name: 'Main' });
+  for (const name of ['Formal SignWriting', 'Packages', 'Home']) {
+    const current = nav.locator('[aria-current=page]');
+    const key = name === 'Home' ? 'Shift+Tab' : 'Tab';
+    await current.press(key);
+    if (name === 'Home') await page.keyboard.press(key);
+    const link = nav.getByRole('link', { name, exact: true });
+    await expect(link).toBeInViewport({ ratio: 1 });
+    await expect(link).toBeFocused();
+    await expect(link).toHaveCSS('outline-style', 'solid');
+    await page.keyboard.press('Enter');
+    await expect(link).toHaveAttribute('aria-current', 'page');
+    await expect(page.getByRole('banner').getByRole('link', { name: /Sutton SignWriting/ })).toBeVisible();
+    await expect(page.locator('link[rel=icon]')).toHaveAttribute('href', '/favicon.svg');
+  }
+});
+
+test('open the package comparison from Home', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Build with SignWriting' }).click();
+  await expect(page.getByRole('table', { name: /choose a package/i })).toBeVisible();
+});
+
+test('write a sign opens the independently hosted SignMaker', async ({ page }) => {
+  const signMaker = 'https://www.sutton-signwriting.io/signmaker/';
+  await page.route(signMaker, route => route.fulfill({ contentType: 'text/html', body: '' }));
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Write a sign' }).click();
+  await expect(page).toHaveURL(signMaker);
 });

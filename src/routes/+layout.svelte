@@ -14,6 +14,7 @@
     <nav aria-label="Main">
       <a href="/" aria-current={page.url.pathname === '/' ? 'page' : undefined}>Home</a>
       <a href="/formal-signwriting/" aria-current={page.url.pathname === '/formal-signwriting/' ? 'page' : undefined}>Formal SignWriting</a>
+      <a href="/packages/" aria-current={page.url.pathname === '/packages/' ? 'page' : undefined}>Packages</a>
       <a href="https://github.com/sutton-signwriting">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
   </div>

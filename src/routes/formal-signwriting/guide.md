@@ -88,6 +88,8 @@ After the four symbols in the prefix, U+1D803 starts the middle lane. The next t
 
 <pre aria-label="Recovered FSW"><code>{{recovered}}</code></pre>
 
+Run the [JavaScript core example](/packages/#core) to parse SIGN and convert it to SWU and back.
+
 For the formulas behind each mapping, see the [FSW and SWU technical notes](https://steveslevinski.me/publications/formal-signwriting/fsw-and-swu/technical-notes/).
 
 ### Compatibility with the Unicode SignWriting block

@@ -52,6 +52,9 @@ pre {
 .actions ul { list-style: none; padding: 0; }
 .actions li { border-top: 1px solid var(--rule); padding-block: .9rem; }
 .actions a { display: inline-block; min-width: 14rem; }
+@media (max-width: 26rem) {
+  header nav { display: grid; grid-template-columns: auto 1fr; }
+}
 @media (max-width: 44rem) {
   :root { font-size: 100%; }
   nav { gap: 1rem; }
