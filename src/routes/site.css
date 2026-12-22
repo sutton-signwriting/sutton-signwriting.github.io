@@ -61,3 +61,18 @@ pre {
   .actions { margin-top: 2rem; }
   .actions a { min-width: 0; }
 }
+
+@font-face {
+  font-family: 'ASL Sign Example';
+  src: url('/sign.otf') format('opentype');
+}
+article figure { padding: 1rem; gap: .5rem; }
+article .unicode { font: 1.55rem/2 "ASL Sign Example"; }
+article nav { margin-block: 1.5rem; gap: .6rem 1.2rem; }
+article h2 { margin-top: 2rem; scroll-margin-top: 1rem; }
+article table { width: 100%; border-collapse: collapse; margin-block: 1.5rem; text-align: left; }
+article caption { text-align: left; font-weight: 700; margin-bottom: .5rem; }
+article thead { background: #f3f6f6; }
+article th, article td { border-bottom: 1px solid var(--rule); padding: .45rem; vertical-align: top; }
+article th { width: 42%; }
+article td code { white-space: nowrap; }

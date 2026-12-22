@@ -1,7 +1,6 @@
 <script lang="ts">
-  import { marked } from 'marked';
-  import guide from './guide.md?raw';
+  let { data } = $props();
 </script>
 
 <svelte:head><title>Formal SignWriting | Sutton SignWriting</title></svelte:head>
-<article>{@html marked.parse(guide)}</article>
+<article>{@html data.html}</article>

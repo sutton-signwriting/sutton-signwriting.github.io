@@ -69,10 +69,6 @@
 <div class="actions">{@html data.actions}</div>
 
 <style>
-  @font-face {
-    font-family: 'ASL Sign Example';
-    src: url('/sign.otf') format('opentype');
-  }
   pre { min-height: 3.2rem; }
   @media (max-width: 44rem) { pre { min-height: 4.8rem; } }
   .unicode { font: 1.55rem/2 'ASL Sign Example'; }

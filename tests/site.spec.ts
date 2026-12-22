@@ -32,7 +32,9 @@ test('read SIGN and follow its encoding without JavaScript', async ({ page }) =>
   await expect(page.getByText(prefix, { exact: true })).toBeVisible();
   await expect(page.getByText(box, { exact: true })).toBeVisible();
   expect(await fits()).toBe(true);
+  await page.evaluate(() => document.fonts.ready);
   await page.getByRole('link', { name: 'Home', exact: true }).click();
   await expect(sign).toBeVisible();
-  expect(fonts).toEqual([]);
+  await page.evaluate(() => document.fonts.ready);
+  expect(fonts.map(url => new URL(url).pathname)).toEqual(['/sign.otf']);
 });
