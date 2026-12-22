@@ -1,0 +1,23 @@
+<script lang="ts">
+  import { page } from '$app/state';
+  import './site.css';
+
+  let { children } = $props();
+</script>
+
+<header>
+  <div class="wrap">
+    <a class="identity" href="/">
+      <img src="/sign.svg" alt="" width="38" height="58">
+      <span>Sutton SignWriting<small>Technology and Software</small></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/" aria-current={page.url.pathname === '/' ? 'page' : undefined}>Home</a>
+      <a href="/formal-signwriting/" aria-current={page.url.pathname === '/formal-signwriting/' ? 'page' : undefined}>Formal SignWriting</a>
+      <a href="https://github.com/sutton-signwriting">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  {@render children()}
+</main>

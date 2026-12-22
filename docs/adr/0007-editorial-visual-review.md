@@ -1,12 +1,9 @@
-# 7. Review writing and rendered pages before expanding the site
+# 7. Use a sign-bearing masthead and review the complete site before launch
 
-Automated checks alone cannot establish whether the explanations and visual design work for readers. Use this sequence to keep early corrections inexpensive.
+Steve asked us to complete tickets 01 through 16 before he reviews the complete site and wording. This supersedes the intermediate copy, design and representative-page approvals originally planned for tickets 01, 02 and 06. Keep checking representative pages as the site grows.
 
-1. Settle positioning, scope and design principles with Steve. Rounds 1 and 2 completed this step.
-2. Review representative homepage copy and one technical subject with Steve.
-3. Compare two or three rendered directions using that copy on desktop and mobile. Include written-sign and typographic mastheads.
-4. Obtain Steve’s approval of the homepage, a package listing and a technical reference page in the chosen direction.
-5. Complete the remaining implementation and verify the integrated static site.
-6. Obtain Steve’s explicit release approval before replacing the live site.
+For ticket 02 we compared a typographic masthead and one bearing ASL SIGN on Home and the worked Formal SignWriting page at 360 and 1280 pixels. The typographic version saved little vertical space on the phone. The sign keeps the writing visible even on the technical page, where the main example is text. It fits beside the English name without pushing the subtitle onto another line.
 
-Approval of scope, copy or design does not authorize publication.
+Use the sign alongside “Sutton SignWriting” and “Technology and Software”. Keep white and neutral surfaces, teal accents, compact listings and wrapping monospace examples, following Round 1 Q15 and Round 2 Q11. Use a simple teal S favicon because the hand shapes and movement arrows lose detail at tab size. Ship only the chosen treatment.
+
+This is the implementation decision pending Steve’s full-site review. Ticket 17 still requires his separate explicit approval before replacing the live site.
