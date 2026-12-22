@@ -19,6 +19,7 @@ test('find contributors, resource notices and ways to participate without script
   }
   const destinations = {
     'Formal SignWriting papers': 'https://github.com/sutton-signwriting/formal-signwriting/blob/main/LICENSE',
+    'publisher’s reuse notice': 'https://www.signwriting.org/',
     'JavaScript core license': 'https://github.com/sutton-signwriting/core/blob/master/LICENSE',
     'Sutton SignWriting font license': 'https://github.com/Slevinski/signwriting_2010_fonts/blob/master/LICENSE.txt',
     'SignBank+ dataset notice': 'https://github.com/sign-language-processing/signbank-plus/blob/main/LICENSE',
