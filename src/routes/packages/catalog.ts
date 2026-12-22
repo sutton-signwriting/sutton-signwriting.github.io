@@ -14,3 +14,11 @@ export const tasks: { task: string; choices: Partial<Record<Environment, Package
   { task: 'Display web components', choices: { Browser: 'sgnw-components' } },
   { task: 'Embed an editor', choices: { Browser: 'SignMaker' } }
 ];
+
+export const resources: Partial<Record<Package, { label: string; href: string }[]>> = {
+  core: [
+    { label: 'GitHub repository', href: 'https://github.com/sutton-signwriting/core' },
+    { label: 'npm registry', href: 'https://www.npmjs.com/package/@sutton-signwriting/core' },
+    { label: 'Browser module', href: 'https://cdn.jsdelivr.net/npm/@sutton-signwriting/core@2.0.1/core.mjs' }
+  ]
+};

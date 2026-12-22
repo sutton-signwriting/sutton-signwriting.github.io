@@ -1,6 +1,6 @@
 <script lang="ts">
   import Sample from './Sample.svelte';
-  import { groups, tasks, environments } from './catalog';
+  import { groups, tasks, environments, resources } from './catalog';
 
   let { data } = $props();
 </script>
@@ -49,11 +49,9 @@
         {/if}
         <div class="links">
           <a href="https://www.sutton-signwriting.io/{id}/">{name} documentation</a>
-          {#if name === 'core'}
-            <a href="https://github.com/sutton-signwriting/core">GitHub repository</a>
-            <a href="https://www.npmjs.com/package/@sutton-signwriting/core">npm registry</a>
-            <a href="https://cdn.jsdelivr.net/npm/@sutton-signwriting/core@2.0.1/core.mjs">Browser module</a>
-          {/if}
+          {#each resources[name] ?? [] as resource}
+            <a href={resource.href}>{resource.label}</a>
+          {/each}
         </div>
       </section>
     {/each}
@@ -65,8 +63,9 @@
 <style>
   .links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
   article { max-width: 48rem; }
-  [role=region] { overflow-x: auto; scroll-padding-inline: 8.5rem .5rem; }
+  [role=region] { container-type: inline-size; overflow-x: auto; scroll-padding-inline: 8.5rem .5rem; }
   table { margin: 0; font-size: .94rem; }
+  caption { position: sticky; left: 0; width: 100cqi; }
   th { width: auto; }
   td { white-space: nowrap; }
   tr > :first-child { position: sticky; left: 0; min-width: 7rem; background: #fff; }
