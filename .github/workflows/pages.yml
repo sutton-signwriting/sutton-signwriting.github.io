@@ -29,8 +29,7 @@ jobs:
 
   deploy:
     needs: check
-    # Remove the false gate only at the approved cutover (ticket 17).
-    if: false && success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       pages: write
