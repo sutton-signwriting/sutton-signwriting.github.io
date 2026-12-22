@@ -1,3 +1,3 @@
 # Packages
 
-Find your task, then follow the link for your environment. A dash means we have no recommendation for that combination.
+The table links each task to recommended packages by environment. A dash indicates no recommendation for that combination.

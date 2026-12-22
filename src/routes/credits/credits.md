@@ -8,7 +8,7 @@ Amit Moryossef wrote the [SignWriting utilities for Python](https://github.com/s
 
 ## What can I reuse?
 
-Check the notice for the specific work you want to use.
+Check the notice for each work before reuse.
 
 - **Content.** The [Formal SignWriting papers](https://github.com/sutton-signwriting/formal-signwriting/blob/main/LICENSE) use Creative Commons Attribution 4.0. For content on SignWriting.org, see the [publisher’s reuse notice](https://www.signwriting.org/) and its [Attribution-ShareAlike 3.0 terms](https://creativecommons.org/licenses/by-sa/3.0/).
 - **Software.** The [JavaScript core license](https://github.com/sutton-signwriting/core/blob/master/LICENSE) is MIT. For another package, check the license in its own repository.
@@ -19,11 +19,11 @@ Check the notice for the specific work you want to use.
 
 Visit [SignWriting.org](https://www.signwriting.org/) for lessons, books and community projects.
 
-Report software problems and contribute code in the project’s own repository. On [Packages](/packages/), follow the GitHub repository link for your package. For independent projects, select the project name under Community Software and Research on [Tools](/tools/).
+Report software problems and contribute code in the project’s own repository. [Packages](/packages/) links to each package’s GitHub repository. For independent projects, the project names under Community Software and Research on [Tools](/tools/) link to their repositories.
 
-When reporting a bug, include the version, steps to reproduce the problem and what you expected to see.
+Include the version, steps to reproduce the problem and expected result in bug reports.
 
-[Report a website correction](https://github.com/sutton-signwriting/sutton-signwriting.github.io/issues) with the page address and your suggested change.
+[Report a website correction](https://github.com/sutton-signwriting/sutton-signwriting.github.io/issues) with the page address and the suggested change.
 
 ## Research and support
 

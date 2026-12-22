@@ -1,3 +1,3 @@
-Use core to read symbol positions, search signed text or convert between Formal SignWriting in ASCII (FSW) and SignWriting in Unicode (SWU). It works in Node.js and browsers. You can process text without installing fonts.
+The core package reads symbol positions, searches signed text and converts between Formal SignWriting in ASCII (FSW) and SignWriting in Unicode (SWU). It processes text in Node.js and browsers without installed fonts.
 
-For this example, use Node.js 22 and npm. Run the install command in your project directory.
+This example uses Node.js 22 and npm. Run the install command in the project directory.

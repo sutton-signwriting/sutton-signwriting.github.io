@@ -1,6 +1,6 @@
 # Fonts
 
-For a text editor, download **OneD**. For software that draws signs in two dimensions, download **Line and Fill** together.
+Use **OneD** in text editors. Download **Line and Fill** together for two-dimensional rendering.
 
 ## Install the desktop fonts
 
