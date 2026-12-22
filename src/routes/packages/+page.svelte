@@ -48,12 +48,13 @@
           <Sample label="example" text={data.example} />
           <p>Tested with @sutton-signwriting/core 2.0.1.</p>
         {:else if demo}
+          {const distribution = $derived(demo.python ?? '@sutton-signwriting/' + name)}
           {@html demo.advice}
           <Sample label="{name} command" text={demo.python
-            ? `python -m pip install ${demo.python} typing-extensions`
-            : `npm install @sutton-signwriting/${name}`} />
+            ? `python -m pip install ${distribution} typing-extensions`
+            : `npm install ${distribution}`} />
           <Sample label="{name} example" text={demo.example} />
-          <p>Tested with {demo.python ?? '@sutton-signwriting/' + name} {demo.version}.</p>
+          <p>Tested with {distribution} {demo.version}.</p>
         {/if}
         <div class="links">
           <a href="https://www.sutton-signwriting.io/{id}/">{name} documentation</a>

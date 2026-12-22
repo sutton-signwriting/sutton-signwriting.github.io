@@ -1,3 +1,4 @@
+import { copyPackageExample } from './copy-package';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { expectSignSvg } from './sign-svg';
@@ -15,20 +16,14 @@ for (const [name, version] of [['core', '1.1.3'], ['font', '1.0.1']]) {
     await page.getByRole('table').getByRole('link', { name: id }).click();
     await expect(page).toHaveURL('/packages/#' + id);
     const entry = page.locator(':target');
-    await expect(entry).toContainText(`Tested with ${distribution} ${version}`, { timeout: 2000 });
+    await expect(entry).toContainText(`Tested with ${distribution} ${version}`);
     await expect(entry.getByRole('link', { name: /GitHub/ })).toHaveAttribute('href',
       'https://github.com/sutton-signwriting/' + id);
     await expect(entry.getByRole('link', { name: /PyPI/ })).toHaveAttribute('href',
       'https://pypi.org/project/' + distribution + '/');
     const command = 'python -m pip install ' + distribution + ' typing-extensions';
-    const blocks = entry.locator('pre code');
-    await expect(blocks.first()).toHaveText(command);
-    const example = await blocks.last().innerText();
+    const example = await copyPackageExample(entry, id, command);
     expect(example).toContain(fsw);
-    for (const [label, expected] of [['command', command], ['example', example]]) {
-      await entry.getByRole('button', { name: 'Copy ' + id + ' ' + label }).press('Enter');
-      await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(expected);
-    }
 
     const python = process.env.PYTHON_EXAMPLES;
     if (!python) return;
