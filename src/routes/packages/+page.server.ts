@@ -1,4 +1,4 @@
-import { ttf, components } from './catalog';
+import { ttf, components, type Package } from './catalog';
 import graphics from './font-ttf.md?raw';
 import elements from './sgnw-components.md?raw';
 import run from './run.md?raw';
@@ -26,7 +26,8 @@ console.log(JSON.stringify({ symbols, swu, recovered }, null, 2));`,
   };
 }
 
-const browser = {
+type BrowserExample = { advice: string; version: string; example: string };
+const browser: Partial<Record<Package, BrowserExample>> = {
   'font-ttf': {
     advice: marked.parse(graphics, { async: false }),
     version: '1.6.0',

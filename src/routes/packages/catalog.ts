@@ -5,7 +5,7 @@ export const groups = [
 ] as const;
 
 export const environments = ['Browser', 'Node.js', 'Python', 'PHP'] as const;
-type Package = typeof groups[number]['packages'][number];
+export type Package = typeof groups[number]['packages'][number];
 type Environment = typeof environments[number];
 
 export const tasks: { task: string; choices: Partial<Record<Environment, Package>> }[] = [

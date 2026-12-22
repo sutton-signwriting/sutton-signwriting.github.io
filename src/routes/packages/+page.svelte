@@ -38,7 +38,7 @@
     <h2>{group.language}</h2>
     {#each group.packages as name}
       {const id = $derived(name.toLowerCase())}
-      {const demo = $derived(name === 'font-ttf' || name === 'sgnw-components' ? data.browser[name] : null)}
+      {const demo = $derived(data.browser[name])}
       <section {id}>
         <h3><a href="#{id}">{name}</a></h3>
         {#if name === 'core'}
