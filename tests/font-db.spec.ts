@@ -17,17 +17,19 @@ test('copy the Node.js rendering example and generate ASL SIGN', async ({ page, 
   await expect(entry.getByRole('link', { name: /tarball/i })).toHaveAttribute('href',
     'https://registry.npmjs.org/@sutton-signwriting/font-db/-/font-db-' + version + '.tgz');
   const blocks = entry.locator('pre code');
-  await expect(blocks.first()).toHaveText('npm install @sutton-signwriting/font-db');
-  for (const [index, label] of ['command', 'example'].entries()) {
+  const command = 'npm install @sutton-signwriting/font-db';
+  await expect(blocks.first()).toHaveText(command);
+  const example = await blocks.last().innerText();
+  for (const [label, expected] of [['command', command], ['example', example]]) {
     await entry.getByRole('button', { name: 'Copy font-db ' + label }).press('Enter');
     await expect.poll(() => page.evaluate(() => navigator.clipboard.readText()))
-      .toBe(await blocks.nth(index).textContent());
+      .toBe(expected);
   }
 
   mkdirSync('.scratch', { recursive: true });
   const cwd = mkdtempSync('.scratch/font-db-');
   try {
-    writeFileSync(cwd + '/sign.mjs', await page.evaluate(() => navigator.clipboard.readText()));
+    writeFileSync(cwd + '/sign.mjs', example);
     execFileSync(process.execPath, ['sign.mjs'], { cwd, timeout: 10000 });
     await page.setContent(readFileSync(cwd + '/sign.svg', 'utf8'));
     await expect(page.locator('svg text')).toHaveText(fsw);
