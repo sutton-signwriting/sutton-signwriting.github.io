@@ -1,3 +1,4 @@
+import { createRequire } from 'node:module';
 import { expect, test } from '@playwright/test';
 import { swu } from './sign';
 
@@ -33,8 +34,10 @@ test.describe('web fonts', () => {
     await page.getByRole('button', { name: 'Copy CSS' }).press('Enter');
     const css = await page.locator('pre code').innerText();
     await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(css);
+    const { version } = createRequire(import.meta.url)('@sutton-signwriting/font-ttf/package.json');
+    await expect(page.getByRole('main')).toContainText('@sutton-signwriting/font-ttf ' + version);
     for (const name of ['OneD', 'Line', 'Fill']) {
-      const url = 'https://cdn.jsdelivr.net/npm/@sutton-signwriting/font-ttf@1.6.0/font/SuttonSignWriting' + name + '.ttf';
+      const url = `https://cdn.jsdelivr.net/npm/@sutton-signwriting/font-ttf@${version}/font/SuttonSignWriting${name}.ttf`;
       await expect(page.getByRole('link', { name: 'Download ' + name })).toHaveAttribute('href', url);
       expect(css).toContain(url);
     }
