@@ -38,6 +38,7 @@
     <h2>{group.language}</h2>
     {#each group.packages as name}
       {const id = $derived(name.toLowerCase())}
+      {const demo = $derived(name === 'font-ttf' || name === 'sgnw-components' ? data.browser[name] : null)}
       <section {id}>
         <h3><a href="#{id}">{name}</a></h3>
         {#if name === 'core'}
@@ -46,6 +47,11 @@
           {@html data.run}
           <Sample label="example" text={data.example} />
           <p>Tested with @sutton-signwriting/core 2.0.1.</p>
+        {:else if demo}
+          {@html demo.advice}
+          <Sample label="{name} command" text="npm install @sutton-signwriting/{name}" />
+          <Sample label="{name} example" text={demo.example} />
+          <p>Tested with @sutton-signwriting/{name} {demo.version}.</p>
         {/if}
         <div class="links">
           <a href="https://www.sutton-signwriting.io/{id}/">{name} documentation</a>

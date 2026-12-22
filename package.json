@@ -13,6 +13,7 @@
     "@playwright/test": "1.66.0",
     "@sutton-signwriting/core": "2.0.1",
     "@sutton-signwriting/font-ttf": "1.6.0",
+    "@sutton-signwriting/sgnw-components": "1.2.0",
     "@sveltejs/adapter-static": "4.0.2",
     "@sveltejs/kit": "3.6.0",
     "@sveltejs/vite-plugin-svelte": "7.4.0",

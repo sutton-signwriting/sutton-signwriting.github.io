@@ -15,10 +15,20 @@ export const tasks: { task: string; choices: Partial<Record<Environment, Package
   { task: 'Embed an editor', choices: { Browser: 'SignMaker' } }
 ];
 
-export const resources: Partial<Record<Package, { label: string; href: string }[]>> = {
-  core: [
-    { label: 'GitHub repository', href: 'https://github.com/sutton-signwriting/core' },
-    { label: 'npm registry', href: 'https://www.npmjs.com/package/@sutton-signwriting/core' },
-    { label: 'Browser module', href: 'https://cdn.jsdelivr.net/npm/@sutton-signwriting/core@2.0.1/core.mjs' }
-  ]
+const cdn = 'https://cdn.jsdelivr.net/npm/@sutton-signwriting/';
+export const ttf = cdn + 'font-ttf@1.6.0/';
+export const components = cdn + 'sgnw-components@1.2.0/dist/sgnw-components/sgnw-components.esm.js';
+
+function npmResources(name: Package, module: string) {
+  return [
+    { label: 'GitHub repository', href: 'https://github.com/sutton-signwriting/' + name },
+    { label: 'npm registry', href: 'https://www.npmjs.com/package/@sutton-signwriting/' + name },
+    { label: 'Browser module', href: module }
+  ];
+}
+
+export const resources: Partial<Record<Package, ReturnType<typeof npmResources>>> = {
+  core: npmResources('core', cdn + 'core@2.0.1/core.mjs'),
+  'font-ttf': npmResources('font-ttf', ttf + 'index.mjs'),
+  'sgnw-components': npmResources('sgnw-components', components)
 };
