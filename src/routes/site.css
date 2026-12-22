@@ -11,6 +11,8 @@ body, figure, ul { margin: 0; }
 a { color: var(--teal); text-underline-offset: .2em; }
 a:hover { text-decoration-thickness: .15em; }
 :focus-visible { outline: 3px solid #b34b09; outline-offset: 4px; }
+.skip { position: absolute; top: 1rem; left: 1rem; padding: .5rem; background: white; z-index: 1; }
+.skip:not(:focus) { transform: translateY(-200%); }
 header { border-bottom: 1px solid var(--rule); }
 header .wrap, .identity, nav { display: flex; align-items: center; }
 header .wrap { justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding-block: 1.2rem; }

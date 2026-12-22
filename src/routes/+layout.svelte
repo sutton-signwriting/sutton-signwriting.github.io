@@ -9,6 +9,7 @@
   <link rel="canonical" href={`https://www.sutton-signwriting.io${page.url.pathname}`} />
 </svelte:head>
 
+<a class="skip" href="#main">Skip to main content</a>
 <header>
   <div class="wrap">
     <a class="identity" href="/">
@@ -25,7 +26,7 @@
     </nav>
   </div>
 </header>
-<main class="wrap">
+<main class="wrap" id="main" tabindex="-1">
   {@render children()}
 </main>
 <footer>
