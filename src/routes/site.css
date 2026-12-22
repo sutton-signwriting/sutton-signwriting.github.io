@@ -79,3 +79,7 @@ article thead { background: #f3f6f6; }
 article th, article td { border-bottom: 1px solid var(--rule); padding: .45rem; vertical-align: top; }
 article th { width: 42%; }
 article td code { white-space: nowrap; }
+
+footer { border-top: 1px solid var(--rule); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; padding-block: 1.5rem; font-size: .9rem; }
+footer [aria-current] { font-weight: 700; }

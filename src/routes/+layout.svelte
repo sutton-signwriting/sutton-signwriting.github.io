@@ -24,3 +24,9 @@
 <main class="wrap">
   {@render children()}
 </main>
+<footer>
+  <div class="wrap">
+    <a href="/credits/" aria-current={page.url.pathname === '/credits/' ? 'page' : undefined}>Credits and Support</a>
+    <a href="https://www.signwriting.org/">SignWriting.org</a>
+  </div>
+</footer>
