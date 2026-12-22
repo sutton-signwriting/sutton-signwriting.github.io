@@ -12,6 +12,7 @@
   "devDependencies": {
     "@playwright/test": "1.66.0",
     "@sutton-signwriting/core": "2.0.1",
+    "@sutton-signwriting/font-db": "2.2.0",
     "@sutton-signwriting/font-ttf": "1.6.0",
     "@sutton-signwriting/sgnw-components": "1.2.0",
     "@sveltejs/adapter-static": "4.0.2",

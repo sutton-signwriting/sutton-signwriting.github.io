@@ -1,4 +1,5 @@
 import { ttf, components, type Package } from './catalog';
+import database from './font-db.md?raw';
 import graphics from './font-ttf.md?raw';
 import elements from './sgnw-components.md?raw';
 import run from './run.md?raw';
@@ -10,7 +11,7 @@ import compatibility from './compatibility.md?raw';
 
 export function load() {
   return {
-    browser,
+    examples,
     core: marked.parse(core, { async: false }),
     run: marked.parse(run, { async: false }),
     example: `import { fsw, convert } from '@sutton-signwriting/core';
@@ -26,8 +27,8 @@ console.log(JSON.stringify({ symbols, swu, recovered }, null, 2));`,
   };
 }
 
-type BrowserExample = { advice: string; version: string; example: string };
-const browser: Partial<Record<Package, BrowserExample>> = {
+type PackageExample = { advice: string; version: string; example: string };
+const examples: Partial<Record<Package, PackageExample>> = {
   'font-ttf': {
     advice: marked.parse(graphics, { async: false }),
     version: '1.6.0',
@@ -44,6 +45,16 @@ const browser: Partial<Record<Package, BrowserExample>> = {
     document.getElementById('sign').innerHTML = fsw.signSvg(sign);
   });
 </script>`
+  },
+  'font-db': {
+    advice: marked.parse(database, { async: false }),
+    version: '2.2.0',
+    example: `import { writeFile } from 'node:fs/promises';
+import fontDb from '@sutton-signwriting/font-db';
+
+const sign = '${sign}';
+const svg = await fontDb.fsw.signSvg(sign);
+await writeFile('sign.svg', svg);`
   },
   'sgnw-components': {
     advice: marked.parse(elements, { async: false }),

@@ -19,16 +19,18 @@ const cdn = 'https://cdn.jsdelivr.net/npm/@sutton-signwriting/';
 export const ttf = cdn + 'font-ttf@1.6.0/';
 export const components = cdn + 'sgnw-components@1.2.0/dist/sgnw-components/sgnw-components.esm.js';
 
-function npmResources(name: Package, module: string) {
+function npmResources(name: Package, distribution: string, label = 'Browser module') {
   return [
     { label: 'GitHub repository', href: 'https://github.com/sutton-signwriting/' + name },
     { label: 'npm registry', href: 'https://www.npmjs.com/package/@sutton-signwriting/' + name },
-    { label: 'Browser module', href: module }
+    { label, href: distribution }
   ];
 }
 
 export const resources: Partial<Record<Package, ReturnType<typeof npmResources>>> = {
   core: npmResources('core', cdn + 'core@2.0.1/core.mjs'),
   'font-ttf': npmResources('font-ttf', ttf + 'index.mjs'),
+  'font-db': npmResources('font-db',
+    'https://registry.npmjs.org/@sutton-signwriting/font-db/-/font-db-2.2.0.tgz', 'npm tarball'),
   'sgnw-components': npmResources('sgnw-components', components)
 };
