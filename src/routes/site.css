@@ -35,7 +35,7 @@ figure {
 }
 figure img { height: 11rem; }
 figcaption { color: var(--teal); font-size: .78rem; font-weight: 700; letter-spacing: .12em; }
-.example h2 { margin: 1.6rem 0 .5rem; font-size: .95rem; letter-spacing: 0; }
+.example h2 { margin: 0; font-size: .95rem; letter-spacing: 0; }
 code { font: .91em/1.65 ui-monospace, monospace; }
 pre {
   background: #f3f6f6;

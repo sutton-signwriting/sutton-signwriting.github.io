@@ -18,6 +18,11 @@ test('read SIGN and follow its encoding without JavaScript', async ({ page }) =>
   const prefix = 'AS10011S10019S2ea04S2ea48';
   const box = 'M523x535S10019478x475S10011502x466S2ea04507x502S2ea48485x510';
   await expect(page.getByText(prefix + box, { exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Inspect this sign' })).toHaveAttribute('href',
+    'https://steveslevinski.me/analyzer/#fsw/' + prefix + box);
+  await expect(page.getByRole('link', { name: 'Write a sign' })).toHaveAttribute('href',
+    'https://www.sutton-signwriting.io/signmaker/');
+  await expect(page.getByRole('link', { name: 'Build with SignWriting' })).toHaveAttribute('href', '/packages/');
   expect(await fits()).toBe(true);
 
   const guide = page.getByRole('link', { name: 'Understand the encoding' });

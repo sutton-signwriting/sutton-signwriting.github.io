@@ -1,8 +1,37 @@
 <script lang="ts">
-  import { marked } from 'marked';
-  import { sign } from '../lib/sign';
-  import intro from './intro.md?raw';
-  import actions from './actions.md?raw';
+  import { onMount } from 'svelte';
+
+  let { data } = $props();
+  let ready = $state(false);
+  let unicode = $state(false);
+  let spelling = $derived(unicode ? data.swu : data.sign);
+  let status = $state('');
+  let pending = $state(false);
+  let sample: HTMLElement;
+
+  function select(useUnicode: boolean) {
+    unicode = useUnicode;
+    status = '';
+  }
+
+  async function copy() {
+    if (pending) return;
+    const text = spelling;
+    pending = true;
+    status = '';
+    try {
+      await navigator.clipboard.writeText(text);
+      if (text === spelling) status = unicode ? 'Copied SWU.' : 'Copied FSW.';
+    } catch {
+      if (text !== spelling) return;
+      status = 'Copy failed. Copy the selected text manually.';
+      window.getSelection()?.selectAllChildren(sample);
+    } finally {
+      pending = false;
+    }
+  }
+
+  onMount(() => { ready = true; });
 </script>
 
 <svelte:head><title>Sutton SignWriting | Technology and Software</title></svelte:head>
@@ -14,10 +43,54 @@
   </figure>
   <div>
     <h1>From sign to text</h1>
-    {@html marked.parse(intro)}
-    <h2>Formal SignWriting in ASCII (FSW)</h2>
-    <pre><code>{sign}</code></pre>
-    <a class="inspect" href="https://steveslevinski.me/analyzer/#fsw/{sign}">Inspect this sign <span aria-hidden="true">↗</span></a>
+    {@html data.intro}
+    <div class="encoding">
+      <h2>{unicode ? 'SignWriting in Unicode (SWU)' : 'Formal SignWriting in ASCII (FSW)'}</h2>
+      {#if ready}
+        <div role="group" aria-label="Encoding">
+          <button aria-pressed={!unicode} onclick={() => select(false)}>FSW</button>
+          <button aria-pressed={unicode} onclick={() => select(true)}>SWU</button>
+        </div>
+      {/if}
+    </div>
+    <pre><code bind:this={sample} class={{ unicode }}>{spelling}</code></pre>
+    <div class="controls">
+      {#if ready}
+        <button onclick={copy} aria-disabled={pending}>Copy {unicode ? 'SWU' : 'FSW'}</button>
+      {/if}
+      <a class="inspect" href="https://steveslevinski.me/analyzer/#fsw/{data.sign}">Inspect this sign <span aria-hidden="true">↗</span></a>
+    </div>
+    <div role="status">{status}</div>
   </div>
 </section>
-<div class="actions">{@html marked.parse(actions)}</div>
+<div class="actions">{@html data.actions}</div>
+
+<style>
+  @font-face {
+    font-family: 'ASL Sign Example';
+    src: url('/sign.otf') format('opentype');
+  }
+  pre { min-height: 3.2rem; }
+  @media (max-width: 44rem) { pre { min-height: 4.8rem; } }
+  .unicode { font: 1.55rem/2 'ASL Sign Example'; }
+  .controls { display: flex; flex-wrap: wrap; gap: .75rem; }
+  [role=status] { min-height: 1.6em; margin-top: .5rem; }
+  .encoding {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    margin: 1.6rem 0 .75rem;
+  }
+  button {
+    font: 600 .9rem/1.5 system-ui, sans-serif;
+    color: var(--teal);
+    background: white;
+    border: 1px solid var(--teal);
+    border-radius: .35rem;
+    padding: .45rem .75rem;
+    cursor: pointer;
+  }
+  button[aria-pressed=true] { color: white; background: var(--teal); }
+</style>

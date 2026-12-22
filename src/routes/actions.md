@@ -1,3 +1,3 @@
 - [**Understand the encoding**](/formal-signwriting/) — Follow SIGN from text to drawing.
-- [**Build with SignWriting**](https://www.sutton-signwriting.io/core/) — Process signs with the JavaScript core package.
+- [**Build with SignWriting**](/packages/) — Choose a package for your application.
 - [**Write a sign**](https://www.sutton-signwriting.io/signmaker/) — Open SignMaker in your browser.
