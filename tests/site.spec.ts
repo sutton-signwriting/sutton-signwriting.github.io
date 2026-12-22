@@ -6,6 +6,11 @@ test('read SIGN and follow its encoding without JavaScript', async ({ page }) =>
   page.on('request', request => {
     if (request.resourceType() === 'font') fonts.push(request.url());
   });
+  const fontDownloads = () => page.evaluate(() =>
+    performance.getEntriesByType('resource').filter(entry =>
+      entry.name.endsWith('/sign.otf') && (entry as PerformanceResourceTiming).transferSize > 0
+    ).length
+  );
   const fits = () => page.evaluate(() =>
     document.documentElement.scrollWidth <= innerWidth &&
     [...document.querySelectorAll('pre')].every(block => block.scrollWidth <= block.clientWidth)
@@ -23,6 +28,7 @@ test('read SIGN and follow its encoding without JavaScript', async ({ page }) =>
     'https://steveslevinski.me/analyzer/#fsw/' + prefix + box);
   expect(await fits()).toBe(true);
 
+  expect(fonts).toEqual([]);
   const guide = page.getByRole('link', { name: 'Understand the encoding' });
   await guide.focus();
   await page.keyboard.press('Enter');
@@ -31,10 +37,13 @@ test('read SIGN and follow its encoding without JavaScript', async ({ page }) =>
   await expect(page.getByText(box, { exact: true })).toBeVisible();
   expect(await fits()).toBe(true);
   await page.evaluate(() => document.fonts.ready);
+  expect(await fontDownloads()).toBe(1);
   await page.getByRole('link', { name: 'Home', exact: true }).click();
   await expect(sign).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
-  expect(fonts.map(url => new URL(url).pathname)).toEqual(['/sign.otf']);
+  // Chromium can report a request event even when it reuses the cached subset.
+  expect(await fontDownloads()).toBe(0);
+  expect(new Set(fonts.map(url => new URL(url).pathname))).toEqual(new Set(['/sign.otf']));
 });
 
 test('follow SIGN from Home through the guide to core without scripts', async ({ page }) => {
