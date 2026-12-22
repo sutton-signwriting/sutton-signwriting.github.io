@@ -71,7 +71,6 @@
 <style>
   pre { min-height: 3.2rem; }
   @media (max-width: 44rem) { pre { min-height: 4.8rem; } }
-  .unicode { font: 1.55rem/2 'ASL Sign Example'; }
   .controls { display: flex; flex-wrap: wrap; gap: .75rem; }
   [role=status] { min-height: 1.6em; margin-top: .5rem; }
   .encoding {
