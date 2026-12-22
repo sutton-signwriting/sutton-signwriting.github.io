@@ -36,10 +36,7 @@ PHP_EXAMPLES="$PWD/.scratch/php" npm test -- php
 
 `npm run check` includes isolated collision tests for all eight [independent projects](docs/adr/0002-project-sites.md). `npm run build` checks the final `build/` directory, including copied static assets, against the same reservations independently of the package catalog. A collision fails the build even if the adapter has already written files. Discard failed output. To inspect the exact files Playwright serves, run `python3 -m http.server 4173 --bind 127.0.0.1 --directory build` and open http://127.0.0.1:4173/.
 
-The Pages workflow checks pull requests and pushes to `main`. Only a successful push to `main` can upload the tested `build/` directory as a Pages artifact. Failure at any step blocks upload and the dependent deployment. The deploy job is disabled by a literal `false` until ticket 17. Steve will review the full site and wording after ticket 16. Initial publication requires separate explicit approval.
+The Pages workflow checks pull requests and pushes to `main`. Only a successful push to `main` uploads the tested `build/` directory as a Pages artifact and publishes it to `https://www.sutton-signwriting.io/`. Failure at any step blocks upload and the dependent deployment; pull requests run all checks without publishing.
 
-Keep external checks separate from the offline build.
-
-1. Before launch, check outbound links, released examples and font CSS online. Record a working landing page and deep URL for each project in ADR 0002. Those routes live outside the local preview.
-2. At approved cutover, confirm the existing `sutton-signwriting/sutton-signwriting.github.io` repository, Pages source, HTTPS, custom domain and recovery deployment. Preserve the redirect from sutton-signwriting.io to https://www.sutton-signwriting.io/. Remove only the `false &&` gate for approved publication and subsequent checked pushes.
+The pre-rewrite MkDocs deployment remains preserved on tag `baseline-2026-09-11` (`ac94eda`). Keep external checks (outbound links, `LIVE_CDN=1`, `PYTHON_EXAMPLES`, and `PHP_EXAMPLES`) separate from the offline build and run them when updating package examples or released versions.
 3. Verify HTTP and apex redirects with `curl -IL http://sutton-signwriting.io/` and `curl -IL https://sutton-signwriting.io/`. Check the canonical homepage and primary actions in a browser. Revisit all eight project roots and recorded deep URLs and confirm the expected project content. Restore the previous deployment if routing or root content breaks and repeat the checks.
