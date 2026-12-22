@@ -1,6 +1,6 @@
 <script lang="ts">
   import Sample from '../../lib/Sample.svelte';
-  import { groups, tasks, environments, resources } from './catalog';
+  import { groups, tasks, environments, resources, installation } from './catalog';
 
   let { data } = $props();
 </script>
@@ -48,11 +48,9 @@
           <Sample label="example" text={data.example} />
           <p>Tested with @sutton-signwriting/core 2.0.1.</p>
         {:else if demo}
-          {const distribution = $derived(demo.python ?? '@sutton-signwriting/' + name)}
+          {const { distribution, command } = $derived(installation(name))}
           {@html demo.advice}
-          <Sample label="{name} command" text={demo.python
-            ? `python -m pip install ${distribution} typing-extensions`
-            : `npm install ${distribution}`} />
+          <Sample label="{name} command" text={command} />
           <Sample label="{name} example" text={demo.example} />
           <p>Tested with {distribution} {demo.version}.</p>
         {/if}

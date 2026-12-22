@@ -1,6 +1,7 @@
+import phpCore from './core-php.md?raw';
 import pythonFont from './font-py.md?raw';
 import pythonCore from './core-py.md?raw';
-import { pythonDistribution, ttf, components, type Package } from './catalog';
+import { ttf, components, type Package } from './catalog';
 import database from './font-db.md?raw';
 import graphics from './font-ttf.md?raw';
 import elements from './sgnw-components.md?raw';
@@ -29,10 +30,25 @@ console.log(JSON.stringify({ symbols, swu, recovered }, null, 2));`,
   };
 }
 
-type PackageExample = { python?: string; advice: string; version: string; example: string };
+type PackageExample = { advice: string; version: string; example: string };
 const examples: Partial<Record<Package, PackageExample>> = {
+  'core-php': {
+    advice: marked.parse(phpCore, { async: false }),
+    version: '1.0.1',
+    example: String.raw`<?php
+require __DIR__ . '/vendor/autoload.php';
+
+use function Sgnw\Core\Fsw\fsw_parse_sign;
+use function Sgnw\Core\Convert\fsw_to_swu;
+use function Sgnw\Core\Convert\swu_to_fsw;
+
+$sign = '${sign}';
+echo json_encode(fsw_parse_sign($sign)), PHP_EOL;
+$swu = fsw_to_swu($sign);
+echo $swu, PHP_EOL;
+echo swu_to_fsw($swu), PHP_EOL;`
+  },
   'core-py': {
-    python: pythonDistribution('core-py'),
     advice: marked.parse(pythonCore, { async: false }),
     version: '1.1.3',
     example: `import json
@@ -47,7 +63,6 @@ print(recovered)
 assert recovered == sign`
   },
   'font-py': {
-    python: pythonDistribution('font-py'),
     advice: marked.parse(pythonFont, { async: false }),
     version: '1.0.1',
     example: `from pathlib import Path

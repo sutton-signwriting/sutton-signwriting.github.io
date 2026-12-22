@@ -27,8 +27,22 @@ function npmResources(name: Package, distribution: string, label = 'Browser modu
   ];
 }
 
-export function pythonDistribution(name: 'core-py' | 'font-py') {
+function pythonDistribution(name: 'core-py' | 'font-py') {
   return 'sutton-signwriting-' + name.slice(0, -3);
+}
+
+const phpDistribution = 'sutton-signwriting/core';
+
+export function installation(name: Package) {
+  if (name === 'core-php') {
+    return { distribution: phpDistribution, command: 'composer require ' + phpDistribution };
+  }
+  if (name === 'core-py' || name === 'font-py') {
+    const distribution = pythonDistribution(name);
+    return { distribution, command: `python -m pip install ${distribution} typing-extensions` };
+  }
+  const distribution = '@sutton-signwriting/' + name;
+  return { distribution, command: 'npm install ' + distribution };
 }
 
 function pythonResources(name: 'core-py' | 'font-py') {
@@ -39,6 +53,10 @@ function pythonResources(name: 'core-py' | 'font-py') {
 }
 
 export const resources: Partial<Record<Package, ReturnType<typeof npmResources>>> = {
+  'core-php': [
+    { label: 'GitHub repository', href: 'https://github.com/sutton-signwriting/core-php' },
+    { label: 'Packagist', href: 'https://packagist.org/packages/' + phpDistribution }
+  ],
   'core-py': pythonResources('core-py'),
   'font-py': pythonResources('font-py'),
   core: npmResources('core', cdn + 'core@2.0.1/core.mjs'),

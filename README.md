@@ -23,3 +23,11 @@ python3 -m venv .scratch/python
 .scratch/python/bin/python -m pip install sutton-signwriting-core==1.1.3 sutton-signwriting-font==1.0.1 typing-extensions
 PYTHON_EXAMPLES="$PWD/.scratch/python/bin/python" npm test -- python
 ```
+
+The PHP test checks the comparison link and clipboard on every run. To execute the displayed example against the tested release, use Composer 2 and PHP 7.3, 7.4 or 8.x with `mbstring` enabled. Set `PHP_EXAMPLES` to the project directory containing `vendor`.
+
+```sh
+mkdir -p .scratch/php
+composer --working-dir=.scratch/php require sutton-signwriting/core:1.0.1
+PHP_EXAMPLES="$PWD/.scratch/php" npm test -- php
+```

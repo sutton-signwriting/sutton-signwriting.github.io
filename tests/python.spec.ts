@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { expectSignSvg } from './sign-svg';
 import { expect, test } from '@playwright/test';
-import { fsw, swu } from './sign';
+import { expectProcessedSign, fsw } from './sign';
 
 test.use({ javaScriptEnabled: true });
 
@@ -44,18 +44,6 @@ for (const [name, version] of [['core', '1.1.3'], ['font', '1.0.1']]) {
     }
 
     const output = execFileSync(python, ['-c', example], { encoding: 'utf8' });
-    const [parsed, unicode, recovered] = output.trim().split('\n');
-    expect(JSON.parse(parsed)).toEqual({
-      sequence: ['S10011', 'S10019', 'S2ea04', 'S2ea48'],
-      box: 'M', max: [523, 535],
-      spatials: [
-        { symbol: 'S10019', coord: [478, 475] },
-        { symbol: 'S10011', coord: [502, 466] },
-        { symbol: 'S2ea04', coord: [507, 502] },
-        { symbol: 'S2ea48', coord: [485, 510] }
-      ]
-    });
-    expect(unicode).toBe(swu);
-    expect(recovered).toBe(fsw);
+    expectProcessedSign(output);
   });
 }
