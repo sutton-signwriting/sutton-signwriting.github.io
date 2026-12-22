@@ -23,7 +23,7 @@ test('read SIGN and follow its encoding without JavaScript', async ({ page }) =>
   const guide = page.getByRole('link', { name: 'Understand the encoding' });
   await guide.focus();
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('heading', { name: 'How to read SIGN' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /How to read SIGN in American Sign Language/ })).toBeVisible();
   await expect(page.getByText(prefix, { exact: true })).toBeVisible();
   await expect(page.getByText(box, { exact: true })).toBeVisible();
   expect(await fits()).toBe(true);

@@ -1,6 +1,6 @@
 # Formal SignWriting
 
-## How to read SIGN
+## How to read SIGN in American Sign Language (ASL)
 
 Sutton SignWriting is the writing system. [Formal SignWriting](https://steveslevinski.me/publications/formal-signwriting/formal-signwriting/) is a model for representing that writing as text. You can encode the same sign in ASCII (FSW) or in SignWriting in Unicode (SWU). Here we’ll use FSW so you can see where the two parts meet.
 
