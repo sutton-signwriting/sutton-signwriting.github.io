@@ -1,4 +1,4 @@
-import { copyPackageExample } from './copy-package';
+import { copyPackageExample, openPackageEntry } from './copy-package';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { expectSignSvg } from './sign-svg';
@@ -10,15 +10,8 @@ test.use({ javaScriptEnabled: true });
 for (const [name, version] of [['core', '1.1.3'], ['font', '1.0.1']]) {
   const id = name + '-py';
   const distribution = 'sutton-signwriting-' + name;
-  test(`copy and verify the ${id} example for ASL SIGN`, async ({ page, context }) => {
-    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-    await page.goto('/packages/');
-    await page.getByRole('table').getByRole('link', { name: id }).click();
-    await expect(page).toHaveURL('/packages/#' + id);
-    const entry = page.locator(':target');
-    await expect(entry).toContainText(`Tested with ${distribution} ${version}`);
-    await expect(entry.getByRole('link', { name: /GitHub/ })).toHaveAttribute('href',
-      'https://github.com/sutton-signwriting/' + id);
+  test(`copy and verify the ${id} example for ASL SIGN`, async ({ page }) => {
+    const entry = await openPackageEntry(page, id, distribution, version);
     await expect(entry.getByRole('link', { name: /PyPI/ })).toHaveAttribute('href',
       'https://pypi.org/project/' + distribution + '/');
     const command = 'python -m pip install ' + distribution + ' typing-extensions';
