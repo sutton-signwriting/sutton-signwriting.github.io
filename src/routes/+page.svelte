@@ -4,6 +4,7 @@
   let { data } = $props();
   let ready = $state(false);
   let unicode = $state(false);
+  let encoding = $derived(unicode ? 'SWU' : 'FSW');
   let spelling = $derived(unicode ? data.swu : data.sign);
   let status = $state('');
   let pending = $state(false);
@@ -16,16 +17,18 @@
 
   async function copy() {
     if (pending) return;
-    const text = spelling;
+    const requested = encoding;
     pending = true;
     status = '';
     try {
-      await navigator.clipboard.writeText(text);
-      if (text === spelling) status = unicode ? 'Copied SWU.' : 'Copied FSW.';
+      await navigator.clipboard.writeText(spelling);
+      status = `Copied ${requested}.`;
     } catch {
-      if (text !== spelling) return;
-      status = 'Copy failed. Copy the selected text manually.';
-      window.getSelection()?.selectAllChildren(sample);
+      status = `Copy failed for ${requested}.`;
+      if (requested === encoding) {
+        window.getSelection()?.selectAllChildren(sample);
+        status += ' Copy the selected text manually.';
+      }
     } finally {
       pending = false;
     }
@@ -56,7 +59,7 @@
     <pre><code bind:this={sample} class={{ unicode }}>{spelling}</code></pre>
     <div class="controls">
       {#if ready}
-        <button onclick={copy} aria-disabled={pending}>Copy {unicode ? 'SWU' : 'FSW'}</button>
+        <button onclick={copy} aria-disabled={pending}>Copy {encoding}</button>
       {/if}
       <a class="inspect" href="https://steveslevinski.me/analyzer/#fsw/{data.sign}">Inspect this sign <span aria-hidden="true">↗</span></a>
     </div>

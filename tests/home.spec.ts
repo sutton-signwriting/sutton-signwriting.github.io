@@ -68,3 +68,22 @@ test('clipboard denial leaves the displayed spelling selected for manual copying
   await page.getByRole('button', { name: 'FSW', exact: true }).click();
   await expect(page.getByRole('status')).toBeEmpty();
 });
+
+for (const success of [true, false]) {
+  test(`announce delayed clipboard ${success ? 'success' : 'failure'} for the original spelling`, async ({ page }) => {
+    await page.goto('/');
+    await page.evaluate(() => {
+      navigator.clipboard.writeText = () => new Promise<void>((resolve, reject) => {
+        window.addEventListener('finish-copy', event => {
+          if ((event as CustomEvent).detail) resolve();
+          else reject(new DOMException('Denied', 'NotAllowedError'));
+        }, { once: true });
+      });
+    });
+    await page.getByRole('button', { name: 'Copy FSW' }).click();
+    await page.getByRole('button', { name: 'SWU', exact: true }).click();
+    await page.evaluate(detail => window.dispatchEvent(new CustomEvent('finish-copy', { detail })), success);
+    await expect(page.getByRole('status')).toContainText(success ? 'Copied FSW' : 'Copy failed for FSW');
+    expect(await page.evaluate(() => window.getSelection()?.toString())).toBe('');
+  });
+}
