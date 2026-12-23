@@ -33,5 +33,8 @@
   <div class="wrap">
     <a href="/credits/" aria-current={page.url.pathname === '/credits/' ? 'page' : undefined}>Credits and Support</a>
     <a href="https://www.signwriting.org/">SignWriting.org</a>
+    <a href="https://office.signwriting.org/" title="Coordination, correspondence and partnerships">Sutton SignWriting Office</a>
+    <a href="https://steveslevinski.me/">Steve Slevinski</a>
+    <a href="https://signbank.org/sp20/">SignPuddle</a>
   </div>
 </footer>

@@ -13,7 +13,7 @@ test('find writing and inspection tools without scripts', async ({ page }) => {
     'Alphabet Viewer': 'https://steveslevinski.me/alphabet/#key/hands/S100/S10019',
     'Browse All Base Symbols': 'https://steveslevinski.me/alphabet/reference/'
   })) {
-    await expect(page.getByRole('link', { name, exact: true })).toHaveAttribute('href', href);
+    await expect(page.getByRole('main').getByRole('link', { name, exact: true })).toHaveAttribute('href', href);
   }
   await page.getByRole('link', { name: 'Embed SignMaker' }).click();
   await expect(page).toHaveURL('/packages/#signmaker');

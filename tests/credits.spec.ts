@@ -7,7 +7,19 @@ test('open Credits and Support from the footer by keyboard without scripts', asy
   await expect(credits).toHaveAttribute('href', '/credits/');
   await credits.press('Enter');
   await expect(page.getByRole('heading', { level: 1, name: 'Credits and Support' })).toBeVisible();
-  await expect(footer.getByRole('link', { name: 'SignWriting.org' })).toHaveAttribute('href', 'https://www.signwriting.org/');
+  const destinations = {
+    'SignWriting.org': 'https://www.signwriting.org/',
+    'Sutton SignWriting Office': 'https://office.signwriting.org/',
+    'Steve Slevinski': 'https://steveslevinski.me/',
+    SignPuddle: 'https://signbank.org/sp20/'
+  };
+  await footer.scrollIntoViewIfNeeded();
+  for (const [name, href] of Object.entries(destinations)) {
+    const link = footer.getByRole('link', { name, exact: true });
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute('href', href);
+    await expect(link).toBeInViewport({ ratio: 1 });
+  }
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
